@@ -1,0 +1,9 @@
+{
+  "extends": "common.json",
+  "name": "reduced_13_no_wheel_torque",
+  "features": [
+    "speed_kmh", "ax_g", "ay_g", "yaw_rate_dps", "steering_angle_deg",
+    "wheel_fl_kmh", "wheel_fr_kmh", "wheel_rl_kmh", "wheel_rr_kmh",
+    "slip_fl", "slip_fr", "slip_rl", "slip_rr"
+  ]
+}

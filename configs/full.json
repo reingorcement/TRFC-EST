@@ -1,0 +1,10 @@
+{
+  "extends": "common.json",
+  "name": "full_17_with_wheel_torque",
+  "features": [
+    "speed_kmh", "ax_g", "ay_g", "yaw_rate_dps", "steering_angle_deg",
+    "wheel_fl_kmh", "wheel_fr_kmh", "wheel_rl_kmh", "wheel_rr_kmh",
+    "slip_fl", "slip_fr", "slip_rl", "slip_rr",
+    "torque_fl_nm", "torque_fr_nm", "torque_rl_nm", "torque_rr_nm"
+  ]
+}
