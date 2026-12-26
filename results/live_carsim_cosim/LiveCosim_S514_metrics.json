@@ -1,0 +1,18 @@
+{
+  "case_id": "5.1.4",
+  "run_id": "Run_ea3f5b26-8fe3-4615-a652-c9784f0a11e6",
+  "wall_sec": 265.2958675,
+  "live_python_100hz_calls": 2001,
+  "mat_path": "d:\\data\\Master\\02_Master_2\\01_Research\\02_开题\\0_毕设推进\\Midterm_PhysicsGuided_JointEst\\results\\live_carsim_cosim\\LiveCosim_S514.mat",
+  "png_path": "d:\\data\\Master\\02_Master_2\\01_Research\\02_开题\\0_毕设推进\\Midterm_PhysicsGuided_JointEst\\results\\live_carsim_cosim\\LiveCosim_S514_6panel.png",
+  "b_mae_bs": 0.2835136834674455,
+  "b_mae_ph": 0.11765463656053353,
+  "b_pk_bs": 2.4130549574964903,
+  "b_pk_ph": 0.16268557781324633,
+  "m_mae_bs": 0.18345059755337173,
+  "m_mae_ph": 0.14940009642447208,
+  "m_ss_bs": 0.1748295623418146,
+  "m_ss_ph": 0.1406407889019163,
+  "tc_bs": 0.9645000000000001,
+  "tc_ph": 0.3344999999999998
+}
