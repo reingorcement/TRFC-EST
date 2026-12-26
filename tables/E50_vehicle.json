@@ -1,0 +1,189 @@
+{
+  "vehicle": "E50, Blue, 4WD",
+  "simulator": "CarSim 2024.1",
+  "wheel_order": [
+    "FL",
+    "FR",
+    "RL",
+    "RR"
+  ],
+  "r4": {
+    "raw_sample_period_s": 0.001,
+    "network_sample_period_s": 0.01,
+    "wheel_effective_rolling_radius_m": 0.283,
+    "road_muX_mat_columns_one_based": [
+      5,
+      7,
+      9,
+      11
+    ],
+    "reference_load_N": 4000,
+    "reference_road_muX": 1.0,
+    "positive_pure_longitudinal_peak_at_reference_road_muX": 1.00933399904625,
+    "peak_kappa_ref": 0.07,
+    "carsim_accel_unit_g_to_mps2": 9.80665
+  },
+  "carsim_nominal": {
+    "total_mass_kg": 1359.08,
+    "sprung_mass_unladen_kg": 1119.08,
+    "wheelbase_m": 2.305,
+    "front_axle_to_cg_m": 1.1168710510000002,
+    "cg_to_rear_axle_m": 1.188128949,
+    "track_front_m": 1.356,
+    "track_rear_m": 1.398,
+    "total_cg_height_m": 0.5250001853999999,
+    "sprung_cg_height_unladen_m": 0.5769,
+    "roll_pitch_yaw_inertia_kg_m2": [
+      609.6647304,
+      1808.741381,
+      1805.07505
+    ],
+    "wheel_spin_inertia_kg_m2": 2.4,
+    "tire_unloaded_radius_m": 0.292
+  },
+  "original_estimator_parameters_by_matlab_name": {
+    "g": 9.8,
+    "Veh_m": 1360.0,
+    "Veh_ms": 1120.0,
+    "Veh_l": 2.305,
+    "Veh_lf": 1.117,
+    "Veh_lr": 1.1880000000000002,
+    "Veh_bf": 1.356,
+    "Veh_br": 1.398,
+    "Veh_b": 1.377,
+    "Veh_hcg": 0.577,
+    "Veh_Iz": 1805.0,
+    "Wh_R": 0.283,
+    "Wh_m": 60.0,
+    "Wh_I": 2.402669999999999,
+    "EPS_is": 16.68,
+    "Ts": 0.001
+  },
+  "source_files": {
+    "5.1.2": {
+      "file": "source/5.1.2/Init_BetaThetaEst_Fusion_0703.m",
+      "sha256": "e4d43764ba3cbca79bbda1afafea0c06bc006983b369ce5040ecaf7118f14cff",
+      "lines": {
+        "g": 6,
+        "Veh_m": 7,
+        "Veh_ms": 8,
+        "Veh_l": 9,
+        "Veh_lf": 10,
+        "Veh_lr": 11,
+        "Veh_bf": 12,
+        "Veh_br": 13,
+        "Veh_b": 14,
+        "Veh_hcg": 15,
+        "Veh_Iz": 16,
+        "Wh_R": 17,
+        "Wh_m": 20,
+        "Wh_I": 21,
+        "EPS_is": 22,
+        "tire_mode": 39,
+        "Ts": 127
+      },
+      "tire_mode": 2,
+      "brush_file": "source/5.1.2/Brush_para_fake_cs.mat"
+    },
+    "5.1.3": {
+      "file": "source/5.1.3/Init_BetaThetaEst_Fusion_0812.m",
+      "sha256": "28d65e810e616ddda922ecf823a3610771bd5e4cf38ddb586ed753eaa6354ac8",
+      "lines": {
+        "g": 30,
+        "Veh_m": 31,
+        "Veh_ms": 32,
+        "Veh_l": 33,
+        "Veh_lf": 34,
+        "Veh_lr": 35,
+        "Veh_bf": 36,
+        "Veh_br": 37,
+        "Veh_b": 38,
+        "Veh_hcg": 39,
+        "Veh_Iz": 40,
+        "Wh_R": 41,
+        "Wh_m": 44,
+        "Wh_I": 45,
+        "EPS_is": 46,
+        "tire_mode": 63,
+        "Ts": 164
+      },
+      "tire_mode": 1,
+      "brush_file": "source/5.1.3/Brush_para_carsim.mat"
+    },
+    "5.1.4": {
+      "file": "source/5.1.4/Init_BetaThetaEst_Fusion_0707.m",
+      "sha256": "a5e82702d66479cb11a62c67f4e17efe0ece9edac9d71900060998b961953a19",
+      "lines": {
+        "g": 7,
+        "Veh_m": 8,
+        "Veh_ms": 9,
+        "Veh_l": 10,
+        "Veh_lf": 11,
+        "Veh_lr": 12,
+        "Veh_bf": 13,
+        "Veh_br": 14,
+        "Veh_b": 15,
+        "Veh_hcg": 16,
+        "Veh_Iz": 17,
+        "Wh_R": 18,
+        "Wh_m": 21,
+        "Wh_I": 22,
+        "EPS_is": 23,
+        "tire_mode": 40,
+        "Ts": 131
+      },
+      "tire_mode": 1,
+      "brush_file": "source/5.1.4/Brush_para_carsim.mat"
+    },
+    "5.1.5": {
+      "file": "source/5.1.5/Init_BetaThetaEst_Fusion_0709.m",
+      "sha256": "e1ab5c7583617db50051f18f797a8aea5cdf54c973803d1e2a39c071cef63cda",
+      "lines": {
+        "g": 7,
+        "Veh_m": 8,
+        "Veh_ms": 9,
+        "Veh_l": 10,
+        "Veh_lf": 11,
+        "Veh_lr": 12,
+        "Veh_bf": 13,
+        "Veh_br": 14,
+        "Veh_b": 15,
+        "Veh_hcg": 16,
+        "Veh_Iz": 17,
+        "Wh_R": 18,
+        "Wh_m": 21,
+        "Wh_I": 22,
+        "EPS_is": 23,
+        "tire_mode": 40,
+        "Ts": 131
+      },
+      "tire_mode": 1,
+      "brush_file": "source/5.1.5/Brush_para_carsim.mat"
+    },
+    "5.1.6": {
+      "file": "source/5.1.6/Init_BetaThetaEst_Fusion_0809.m",
+      "sha256": "70d699787d0b6995153ff1e4d09a767047f488ab44f6530ceb26432ca4f11181",
+      "lines": {
+        "g": 7,
+        "Veh_m": 8,
+        "Veh_ms": 9,
+        "Veh_l": 10,
+        "Veh_lf": 11,
+        "Veh_lr": 12,
+        "Veh_bf": 13,
+        "Veh_br": 14,
+        "Veh_b": 15,
+        "Veh_hcg": 16,
+        "Veh_Iz": 17,
+        "Wh_R": 18,
+        "Wh_m": 21,
+        "Wh_I": 22,
+        "EPS_is": 23,
+        "tire_mode": 40,
+        "Ts": 127
+      },
+      "tire_mode": 0,
+      "brush_file": "source/5.1.6/Brush_para_fake_cs_refit.mat"
+    }
+  }
+}
