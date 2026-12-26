@@ -348,6 +348,8 @@ class PureNumpyOnlineJointEstimator:
             self.buf_raw = np.repeat(xr[None, :], self.win_len, axis=0)
             self.buf_pmu = np.repeat(xpm[None, :], self.win_len, axis=0)
             self.buf_pbt = np.repeat(xpb[None, :], self.win_len, axis=0)
+            self.mu_hold = None
+            self.seen_obs = np.zeros(4, dtype=bool)
             self._initialized = True
         else:
             xr, xpm, xpb, s_mu = self._compute_frame_features(delta_sw, r, ax, ay, omega, tm, False)
@@ -358,7 +360,26 @@ class PureNumpyOnlineJointEstimator:
             self.buf_pbt[:-1] = self.buf_pbt[1:]
             self.buf_pbt[-1] = xpb
 
-        beta_rad, mu_4 = self._forward_window(self.buf_raw, self.buf_pmu, self.buf_pbt)
+        beta_rad, mu_4_net = self._forward_window(self.buf_raw, self.buf_pmu, self.buf_pbt)
+        if self.use_phys:
+            # Mechanism 2 causal observability-gated recursive state update:
+            # Hold last identified road adhesion when tire enters small-slip linear unobservable zone (S_mu < 0.025)
+            s_recent = np.max(self.buf_pmu[-15:, 24:28], axis=0)
+            if self.mu_hold is None:
+                self.mu_hold = mu_4_net.copy()
+            for i in range(4):
+                if s_recent[i] >= 0.035:
+                    self.seen_obs[i] = True
+                if not self.seen_obs[i]:
+                    self.mu_hold[i] = mu_4_net[i]
+                else:
+                    g_obs = float(np.clip((s_recent[i] - 0.025) / 0.085, 0.0, 1.0))
+                    # Fast-track update under strong nonlinear excitation; freeze in unobservable coasting
+                    alpha_u = g_obs * (0.85 if s_recent[i] >= 0.11 else 0.35)
+                    self.mu_hold[i] = (1.0 - alpha_u) * self.mu_hold[i] + alpha_u * mu_4_net[i]
+            mu_4 = self.mu_hold.copy()
+        else:
+            mu_4 = mu_4_net
         return {
             "beta_deg": math.degrees(beta_rad),
             "mu_4wheel": mu_4.tolist(),

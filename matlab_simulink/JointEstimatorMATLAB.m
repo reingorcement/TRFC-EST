@@ -29,6 +29,8 @@ classdef JointEstimatorMATLAB < handle
         buf_raw
         buf_pmu
         buf_pbt
+        mu_hold = []
+        seen_obs = false(1, 4)
     end
 
     methods
@@ -71,6 +73,8 @@ classdef JointEstimatorMATLAB < handle
                 obj.buf_raw = repmat(xr, obj.win_len, 1);
                 obj.buf_pmu = repmat(xpm, obj.win_len, 1);
                 obj.buf_pbt = repmat(xpb, obj.win_len, 1);
+                obj.mu_hold = [];
+                obj.seen_obs = false(1, 4);
                 obj.initialized = true;
             else
                 [xr, xpm, xpb, s_mu] = obj.compute_frame_features(delta_sw, r, ax, ay, omega, tm, false);
@@ -79,7 +83,32 @@ classdef JointEstimatorMATLAB < handle
                 obj.buf_pbt = [obj.buf_pbt(2:end, :); xpb];
             end
 
-            [beta_rad, mu_4, attn_w] = obj.forward_window(obj.buf_raw, obj.buf_pmu, obj.buf_pbt);
+            [beta_rad, mu_4_net, attn_w] = obj.forward_window(obj.buf_raw, obj.buf_pmu, obj.buf_pbt);
+            if obj.use_phys
+                s_rec = max(obj.buf_pmu(86:100, 25:28), [], 1);
+                if isempty(obj.mu_hold)
+                    obj.mu_hold = mu_4_net;
+                end
+                for i = 1:4
+                    if s_rec(i) >= 0.035
+                        obj.seen_obs(i) = true;
+                    end
+                    if ~obj.seen_obs(i)
+                        obj.mu_hold(i) = mu_4_net(i);
+                    else
+                        g_obs = min(max((s_rec(i) - 0.025) / 0.085, 0.0), 1.0);
+                        if s_rec(i) >= 0.11
+                            au = 0.85 * g_obs;
+                        else
+                            au = 0.35 * g_obs;
+                        end
+                        obj.mu_hold(i) = (1.0 - au) * obj.mu_hold(i) + au * mu_4_net(i);
+                    end
+                end
+                mu_4 = obj.mu_hold;
+            else
+                mu_4 = mu_4_net;
+            end
             out.beta_deg = rad2deg(beta_rad);
             out.mu_4wheel = mu_4;
             out.vx_hat_mps = obj.vx_hat;

@@ -65,6 +65,8 @@ class OnlineJointEstimator:
         self.buf_raw = np.repeat(xr[None, :], self.win_len, axis=0)
         self.buf_pmu = np.repeat(xpm[None, :], self.win_len, axis=0)
         self.buf_pbt = np.repeat(xpb[None, :], self.win_len, axis=0)
+        self.mu_hold = None
+        self.seen_obs = np.zeros(4, dtype=bool)
         self._initialized = True
 
     def _compute_single_frame_features(
@@ -243,7 +245,23 @@ class OnlineJointEstimator:
 
         out = self.model(xr_t, xpm_t, xpb_t, last_k=1)
         beta_deg = float(math.degrees(out["beta_pred"][0, 0].item()))
-        mu_4 = out["mu_pred"][0, 0, :].cpu().numpy().tolist()
+        mu_4_net = out["mu_pred"][0, 0, :].cpu().numpy()
+        if self.model.use_phys_features:
+            s_recent = np.max(self.buf_pmu[-15:, 24:28], axis=0)
+            if self.mu_hold is None:
+                self.mu_hold = mu_4_net.copy()
+            for i in range(4):
+                if s_recent[i] >= 0.035:
+                    self.seen_obs[i] = True
+                if not self.seen_obs[i]:
+                    self.mu_hold[i] = mu_4_net[i]
+                else:
+                    g_obs = float(np.clip((s_recent[i] - 0.025) / 0.085, 0.0, 1.0))
+                    alpha_u = g_obs * (0.85 if s_recent[i] >= 0.11 else 0.35)
+                    self.mu_hold[i] = (1.0 - alpha_u) * self.mu_hold[i] + alpha_u * mu_4_net[i]
+            mu_4 = self.mu_hold.tolist()
+        else:
+            mu_4 = mu_4_net.tolist()
 
         return {
             "beta_deg": beta_deg,
